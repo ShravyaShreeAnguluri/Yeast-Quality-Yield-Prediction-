@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/about-styles.css' %}">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Optional: Bootstrap JS and jQuery CDN (for interactive components like modals, tooltips, etc.) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        body{
+            height: 140vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <h1 class="text-center"> About Us</h1>
+        <div class="image-container">
+            <div class="about-par">
+                <p class="about-para">
+                    Welcome to the Yeast Industry portal! We are committed to transforming the yeast production process through innovation and technology.
+                    By leveraging cutting-edge techniques like transfer learning, we optimize operations to deliver the best quality yeast efficiently.
+                    Join us in shaping the future of yeast production, where challenges turn into opportunities!
+                </p>
+                <h4 class="about-sub">What is Yeast?</h4>
+                <p class="about-para">Yeast is a vital microorganism widely used in baking, brewing, and bioethanol production. Microbial activities, nutrient deficiencies, and environmental factors can lead to defective batches, causing significant economic losses.</p>
+                <h4 class="about-sub">About the Website</h4>
+                <p class="about-para">This website is your go-to place for everything about yeast production. It's designed to help industry experts, researchers, and anyone interested in yeast manufacturing learn and solve challenges using advanced technology. With tools and insights powered by smart algorithms like Random Forest and Decision Tree Regression, we make it easier to understand and improve the yeast production process.</p>
+            </div>
+            <img src="{% static 'images/dryyeast.png' %}" alt="Yeast Industry" class="about-image">
+        </div>
+        <h4 class="about-sub">Key features</h4>
+        <ul class="about-list">
+            <li><strong>Data-Driven Insights: </strong> Real-time predictions for yeast quality and molasses yield during production.
+            </li>
+            <li><strong>Interactive Tools: </strong> Simulations to explore the impact of various production factors, including oxygen levels, pH, temperature, and microbial activity
+            </li>
+            <li><strong>Educational Resources: </strong> Comprehensive guides on yeast preparation, transfer learning, and machine learning applications in industrial settings.
+            </li>
+            <li><strong>Problem Diagnosis: </strong> Early identification of defective yeast batches to prevent production losses.
+            </li>
+        <button type="button" class="about-btn" onclick="window.location.href='/home'">Back to Home</button>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "Georgia", serif;
+        }
+        body {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(to bottom right, #fbb5d1, #ffe4b2);  
+        }
+        h1{
+            padding: 10px;
+            margin: 20px;
+            padding-top: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+            color: black;
+            text-align: center;
+        }
+        .ma{
+            background: linear-gradient(to bottom right, #fbb5d1, #ffe4b2);
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            margin-top: 27px;
+        }
+        .form-box {
+            width: 400px;
+            height: 350px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .button-box {
+            width: 240px; /* Adjust width */
+            margin: 0 auto 20px;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            background: #ffe4b2;
+            border-radius: 30px;
+            box-shadow: 0 5px 10px rgba(255, 97, 36, 0.2);
+            overflow: hidden; /* Prevent any text from wrapping */
+        }
+
+        .toggle-btn {
+            padding: 10px 30px; /* Space inside the button */
+            cursor: pointer;
+            background: transparent; /* Ensure background doesn't block text */
+            border: 0;
+            outline: none;
+            font-weight: bold;
+            font-size: 16px; /* Adjust font size for visibility */
+            color: #444; /* Set a visible color for the text */
+            white-space: nowrap; /* Prevent text wrapping */
+            text-align: center; /* Center the text */
+            line-height: 1; /* Ensure text stays aligned */
+            display: inline-block; /* Keep button inline */
+            z-index: 1; /* Ensure text appears above background */
+        }
+
+
+        #btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 120px;
+            background: linear-gradient(to right, #ff914d, #ff2e63);
+            border-radius: 30px;
+            transition: 0.4s;
+            z-index: 0;
+        }
+        .input-group {
+            position: absolute;
+            width: 300px;
+            transition: 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #login {
+            left: 50px;
+        }
+        #register {
+            left: 450px;
+        }
+        .input-field {
+            width: 280px;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+        }
+        .input-field:focus {
+            border-bottom: 2px solid #ff2e63;
+        }
+        .submit-btn {
+            width: 85%;
+            padding: 12px;
+            margin: 20px auto;
+            background: linear-gradient(to right, #ff914d, #ff2e63);
+            border: none;
+            outline: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: scale(1.05);
+        }
+        .check-box-container {
+            display: flex;
+            align-items: center; /* Center vertically */
+            justify-content: flex-start; /* Align to the left */
+            margin: 10px 0;
+            width: 100%; /* Ensure it uses the full width of the form */
+        }
+        .check-box {
+            margin-right: 10px; /* Add spacing between checkbox and text */
+        }
+
+        span {
+            color: #555;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Yeast Production Analytics Portal</h1>
+    <div class="ma">
+        <div class="form-box">
+            <div class="button-box">
+                <div id="btn"></div>
+                <button type="button" class="toggle-btn" onclick="login()">Log In</button>
+                <button type="button" class="toggle-btn" onclick="register()">Register</button>
+            </div>
+            <form id="login" class="input-group LoginForm" action="{% url 'signin' %}" method="post">
+                {% csrf_token %}
+                {% if error %}
+                <p class="error-message">{{ error }}</p>
+                {% endif %}
+                <input type="text" class="input-field" placeholder="User Id" id="username" name="username" required>
+                <input type="password" class="input-field" placeholder="Enter Password" id="password" name="password" required>
+                <div class="check-box-container">
+                    <input type="checkbox" class="check-box">
+                    <span>Remember Password</span>
+                </div>
+                <button type="submit" class="submit-btn">Log in</button>
+            </form>
+            <form id="register" action="{% url 'signup' %}" method="post" class="input-group RegisterForm">
+                {% csrf_token %}
+                <input type="text" class="input-field" placeholder="User Id" id="username" name="username" required>
+                <input type="email" class="input-field" placeholder="Email Id" id="mail" name="mail" required>
+                <input type="password" class="input-field" placeholder="Enter Password" id="password" name="password" required>
+                <div class="check-box-container">
+                    <input type="checkbox" class="check-box">
+                    <span>I agree to the terms & conditions</span>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const RegisterForm = document.querySelector('.RegisterForm');
+        const RegisterLink = document.querySelector('.RegisterLink');
+
+        // Toggle between Login and Register forms
+        var x = document.getElementById("login");
+        var y = document.getElementById("register");
+        var btn = document.getElementById("btn");
+
+        function register() {
+            x.style.left = "-400px"; // Slide login out
+            y.style.left = "50px"; // Slide register in
+            btn.style.left = "120px"; // Move toggle button
+        }
+
+        function login() {
+            x.style.left = "50px"; // Slide login in
+            y.style.left = "450px"; // Slide register out
+            btn.style.left = "0px"; // Move toggle button back
+        }
+    </script>
+</body>
+</html>

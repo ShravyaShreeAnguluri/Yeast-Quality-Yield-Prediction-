@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Optional: Bootstrap JS and jQuery CDN (for interactive components like modals, tooltips, etc.) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <div class="page-main">
+        <div class="main">
+            <div class="navbar">
+                <div class="icon">
+                    <h1 class="logo">Yeast</h1>
+                </div>
+                <div class="menu">
+                    <ul>
+                        <li><a href="/home">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/process">Production Process</a></li>
+                        <li><a href="/predicthome">Predictions</a></li>
+                    </ul>
+                    {% load bootstrap4 %}
+                    <button type="button" class="btn btn-outline-danger sign-in-button" <button type="button" class="btn btn-outline-danger sign-in-button" onclick="window.location.href='/signup'">Logout</button>
+                </div>
+            </div>
+            <div class="content">
+                <h1>Yeast Production & <br><span>Predictive</span><br>Analytics</h1>
+                <p class="par">The yeast industry plays a vital role in baking, brewing, and bioengineering.<br> Our project combines cutting-edge technologies like Transfer Learning and Machine Learning Algorithms<br> to ensure optimal yeast production, minimize defects, and predict yields.</p>
+
+                <button type="button" class="btn btn-warning learn-more" onclick="scrollToLearnMore()">Learn More</button>
+            </div>
+
+            <!-- Hidden section that will be revealed when "Learn More" is clicked -->
+            <div id="learnMoreSection" class="learn-more-section" style="display: none;">
+                <h2>What We Offer:</h2>
+                <p><strong>Advanced Analytics: </strong>Monitor key parameters like oxygen levels, pH, and nutrients for better production.</p>
+                <p><strong>Defect Detection: </strong>Identify and address microbial issues before production loss occurs.</p>
+                <p><strong>Production Predictions: </strong>Estimate yeast yield and molasses output during the process.</p>
+                <p><strong>Smarter Solutions: </strong>Improve efficiency and reduce waste with data-driven insights</p>
+                <p>Join us as we leverage data-driven solutions to make yeast production smarter, more efficient, and sustainable.</p>
+            </div>
+        </div>
+</div>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+body {
+    background: linear-gradient(to right, rgba(225, 207, 207, 0.9), rgba(255, 255, 255, 0.5));
+    background-size: 400% 400%;
+    animation: gradientAnimation 8s ease infinite;
+    height:100vh;
+}
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 {
+    font-family: Arial;
+    font-size: 50px;
+    letter-spacing: 1px;
+    font-style: italic;
+    font-weight: bolder;
+}
+
+.about-para{
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
+    margin:10px;
+}
+
+.image-container {
+    display: flex;            
+    justify-content: flex-start;   
+    align-items: flex-row;   
+}
+
+.about-sub{
+    font-family: Arial;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.about-list{
+    margin:10px;
+    list-style-type: disc;
+}
+li{
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
+    margin:10px; 
+}
+
+.about-image {
+    max-width: 100%;           /* Ensure the image is responsive */
+    height: 250px;              /* Maintain aspect ratio */
+    width:270px;
+}
+
+
+.about-container {
+    background: linear-gradient(to bottom right, #ecd7d7, #e9f0f7);
+    padding: 30px;
+    border: 3px solid #ddd;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin: 30px;
+    height:130vh;
+    
+}
+.about-container:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.about-btn {
+    height: 45px;
+    width: 160px;
+    cursor: pointer;
+    transition: .4s ease;
+    background: linear-gradient(to right, #ff7200, #ffa200);
+    color: white;
+    border: none;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 0%;
+}
+
+.about-btn:hover {
+    transform: scale(1.05);
+    background: #ff7200;
+}

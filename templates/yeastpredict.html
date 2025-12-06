@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeast Prediction</title>
+    <style>
+        body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, rgba(225, 207, 207, 0.9), rgba(255, 255, 255, 0.5));
+        background-size: 400% 400%;
+        animation: gradientAnimation 8s ease infinite;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    @keyframes gradientAnimation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .container {
+        background: linear-gradient(to bottom right, #ecd7d7, #e9f0f7);
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        width: 600px; /* Increased width */
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .container:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+        font-family: Arial;
+        font-size: 36px;
+        letter-spacing: 1px;
+        font-style: italic;
+        font-weight: bolder;
+        color: #ff7200;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 14px;
+        color: #555;
+        width: 40%;
+        text-align: right;
+        margin-right: 10px;
+    }
+
+    input[type="number"] {
+        width: 55%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    button {
+        background-color: #ff7200;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s, transform 0.3s;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #ff5722;
+        transform: scale(1.05);
+    }
+     a {
+        font-size: 16px;
+        color: #007bff;
+        text-decoration: none;
+        margin: 20px 0 0 0; 
+        display: inline-block;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Yeast Prediction Form</h2>
+        <form method="POST" id="prediction-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="oxygen_level">Oxygen Level (%):</label>
+                <input type="number" step="0.1" name="oxygen_level" required>
+            </div>
+            <div class="form-group">
+                <label for="microbial_contamination">Microbial Contamination (%):</label>
+                <input type="number" step="0.1" name="microbial_contamination" required>
+            </div>
+            <div class="form-group">
+                <label for="nutrient_level">Nutrient Level (%):</label>
+                <input type="number" step="0.1" name="nutrient_level" required>
+            </div>
+            <div class="form-group">
+                <label for="temperature">Temperature (°C):</label>
+                <input type="number" step="0.1" name="temperature" required>
+            </div>
+            <div class="form-group">
+                <label for="ph">pH:</label>
+                <input type="number" step="0.1" name="ph" required>
+            </div>
+            <div class="form-group">
+                <label for="stress_factor">Stress Factor (%):</label>
+                <input type="number" step="0.1" name="stress_factor" required>
+            </div>
+            <div class="form-group">
+                <label for="sugar_values">Sugar Values (%):</label>
+                <input type="number" step="0.1" name="sugar_values" required>
+            </div>
+            <button type="button" id="submit-btn">Predict</button>
+        </form>
+        <a href="/predicthome">Go Back</a> 
+    </div>
+    <div id="result-modal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; padding:20px; border-radius:8px; box-shadow:0 4px 8px rgba(0,0,0,0.2);">
+        <h2>Prediction Result</h2>
+        <p id="result-text"></p>
+        <button onclick="document.getElementById('result-modal').style.display='none'">Close</button>
+    </div>
+    <script>
+    document.getElementById('submit-btn').addEventListener('click', function() {
+        const form = document.getElementById('prediction-form');
+        const formData = new FormData(form);
+        fetch("{% url 'index' %}", {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('result-text').textContent = `yeast_condition: ${data.prediction}`;
+            document.getElementById('result-modal').style.display = 'block';
+        })
+        .catch(error => console.error('Error:', error));
+    });
+    </script>
+
+</body>
+</html>

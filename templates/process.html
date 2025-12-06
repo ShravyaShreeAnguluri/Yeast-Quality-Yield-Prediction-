@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/process-styles.css' %}">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Optional: Bootstrap JS and jQuery CDN (for interactive components like modals, tooltips, etc.) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <div class="main">
+        <h1>Yeast Production Process</h1>
+        <p class="par">
+            Yeast production is a vital process in various industries, including baking, brewing, and biofuel production. The process involves growing yeast cells under controlled conditions to produce a high-quality yeast product. Here's an in-depth breakdown of how yeast is produced:
+        </p>
+        <div class="process-container d-flex flex-row" >
+            <div>
+                <ol class="process">
+                    <li>
+                        <strong>Selection of Yeast Strain</strong>
+                        <p class="para">
+                            Yeast production begins with selecting a suitable strain based on its intended application, such as baking or brewing. The most common strain is Saccharomyces cerevisiae, valued for its efficient fermentation and adaptability.
+                        </p>
+                    </li>
+                    <li>
+                        <strong>Preparation of Growth Medium</strong>
+                        <p class="para">
+                            A nutrient-rich medium is prepared using ingredients like sugar (molasses), water, urea, and essential vitamins and minerals. Molasses is a preferred carbohydrate source due to its cost-effectiveness and nutritional content.
+                        </p>
+                    </li>
+                    <li>
+                        <strong>Sterilization of the Medium</strong>
+                        <p class="para">
+                            The growth medium is sterilized, typically through heat treatment, to eliminate contaminants like bacteria or unwanted fungi, ensuring a clean environment for yeast cultivation.
+                        </p>
+                    </li>
+                </ol>
+            </div>
+            <img src="{% static 'images/yeastindustry.png' %}" alt="Yeast Industry" class="process-image">
+        </div>   
+            <ol class="start-from-four">
+                <li>
+                    <strong>Inoculation with Yeast Culture</strong>
+                    <p class="para">
+                        The sterilized medium is inoculated with a small amount of yeast culture. The yeast begins consuming the nutrients, multiplying rapidly in the nutrient-rich medium under aerobic conditions.
+                    </p>
+                </li>
+                <li>
+                    <strong>Fermentation Process</strong>
+                    <p class="para">
+                        Fermentation takes place in large fermenters under controlled conditions. Parameters like temperature (25-30°C), pH (4-6), oxygen, and nutrient levels are carefully managed to optimize yeast growth and productivity.
+                    </p>
+                </li>
+                <li>
+                    <strong>Defect Analysis Using Transfer Learning</strong>
+                    <p class="para">
+                        During fermentation, real-time data analysis helps detect defects or contamination. Transfer Learning models predict anomalies using data on oxygen, temperature, and nutrient levels, allowing timely corrective actions to ensure quality.
+                    </p>
+                </li>
+                <li>
+                    <strong>Harvesting the Yeast</strong>
+                    <p class="para">
+                        After reaching the desired concentration, yeast cells are separated from the fermentation broth using centrifugation or filtration, resulting in a concentrated yeast slurry.The yeast slurry is purified to remove impurities and then dried for storage. 
+                    </p>
+                </li>
+                <li>
+                    <strong>Storage and Packaging</strong>
+                    <p class="para">
+                        Dried yeast is packaged in airtight containers to prevent moisture absorption and is stored in cool, dry conditions to maintain its quality. Packaging varies depending on the intended use.
+                    </p>
+                </li>
+                <li>
+                    <strong>Quality Control and Testing</strong>
+                    <p class="para">
+                        Quality checks are conducted throughout the production process. Tests for viability, fermentation performance, and purity ensure the yeast meets industry standards.
+                    </p>
+                </li>
+                <li>
+                    <strong>End-Use Applications</strong>
+                    <p class="para">
+                        Produced yeast serves various industries, including baking for leavening bread, brewing for alcohol production, biofuels for ethanol fermentation, and pharmaceuticals for medicine development.
+                    </p>
+                </li>
+         </ol>
+        <p class="para">This step-by-step process ensures efficient production of high-quality yeast, optimized with modern technologies like machine learning for better results.</p>
+        <button type="button" class="process-btn" onclick="window.location.href='/home'">Back to Home</button>
+    </div>
+</body>
+</html>

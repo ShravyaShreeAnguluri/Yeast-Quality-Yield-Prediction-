@@ -1,0 +1,184 @@
+/* CSS */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.page-main{
+    width:100%;
+    background-size: cover;
+    background:linear-gradient(to right, rgba(225, 207, 207, 0.9), rgba(255, 255, 255, 0.5));
+    height:160vh;
+}
+
+.main {
+    width: 100%;
+    background-image: linear-gradient(to right, rgba(225, 207, 207, 0.9), rgba(255, 255, 255, 0.5)),url('../images/yeastimage.jpg');
+    background-position: 30% 30%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    padding: 0px 20px;
+}
+
+.navbar {
+    display: flex; /* Use flexbox for alignment */
+    justify-content: space-between; /* Space between logo and menu */
+    align-items: center; /* Center items vertically */
+    height: 30px;
+    padding: 0px 0px;
+    margin-right: 50px;
+}
+
+.icon{
+    width:  100px;
+    float: left;
+    height: 100px;
+}
+
+.logo {
+    position: relative; /* Allows precise placement */
+    margin: 0px 0; /* Adjusts gap above and below */
+    padding: 21px;
+    font-family: Arial, sans-serif;
+    font-size: 3rem;
+    font-style: italic;
+    font-weight: bold;
+    color: #e94518e4;
+    height:70px;
+    align-items: center;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+ul {
+    float: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul li {
+    list-style: none;
+    margin-top: 27px;
+    margin-left: 62px; /* Decrease spacing between items */
+    font-size: 18px;   /* Reduce font size if needed */
+    white-space: nowrap;
+}
+
+ul li a {
+    text-decoration: none;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    transition: 0.4s ease-in-out;
+}
+
+ul li a:hover {
+    color: #ff5e00;
+}
+
+.sign-in-button{
+    margin-left: 50px;
+    margin-top: 10px;
+}
+
+.content{
+    width:1200px;
+    height:auto;
+    margin: auto;
+    color:black;
+    position: relative;
+}
+
+.content .par{
+    padding-left: 20px;
+    padding-top: 15px;
+    padding-bottom: 25px;
+    font-family: Arial;
+    letter-spacing: 1.2px;
+    line-height: 30px;
+    font-size: 20px;
+}
+
+.content h1{
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 50px;
+    padding-left: 20px;
+    margin-top: 9%;
+    letter-spacing: 2px;
+}  
+
+.learn-more {
+    height: 45px;
+    width: 160px;
+    cursor: pointer;
+    transition: .4s ease;
+    background: linear-gradient(to right, #ff7200, #ffa200);
+    color: white;
+    border: none;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    margin-left: 20px;
+}
+
+.learn-more:hover {
+    transform: scale(1.05);
+    background: #ff7200;
+}
+
+.content span{
+    color: #ff7200;
+    font-size: 60px;
+}
+.learn-more-section {
+    margin-top: 20px;
+    padding: 30px;
+    background: linear-gradient(to bottom right, rgba(255, 245, 230, 0.95), rgba(240, 230, 210, 0.95));
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.15);
+    color: #333;
+    border: 1px solid #e0d3c5;
+    border-radius: 12px;
+    display: none;
+    height: auto;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.learn-more-section h2 {
+    color: #e94518;
+    font-family: 'Times New Roman', serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e94518;
+    padding-bottom: 5px;
+    width: fit-content;
+}
+
+.learn-more-section p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.learn-more-section p strong {
+    color: #e94518;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
